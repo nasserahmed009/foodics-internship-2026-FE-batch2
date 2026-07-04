@@ -1,0 +1,230 @@
+/* ============================================================================
+   Foolix — Design Tokens
+   ----------------------------------------------------------------------------
+   The Foodics "Fdx" design system, as CSS custom properties. Build the Foolix
+   frontend on top of these — consume the semantic --fdx-* tokens in components,
+   not the raw primitives.
+
+   Two layers:
+     1. Primitives   (--colors-*)  — the raw palette (25→950 ramps).
+     2. Semantic     (--fdx-*)     — friendly, px-resolved roles. Use these.
+
+   Source: "Fdx Design System (New)" — see ../FDX_DESIGN_SYSTEM.md.
+
+   Fonts: the system uses Inter (body/everything) + IBM Plex Sans (display).
+   Load Inter however you prefer for the frontend — self-host as woff2 (best),
+   or import from a CDN in dev. The --fdx-font-body stack falls back to the
+   native UI font if Inter isn't present.
+   ============================================================================ */
+
+:root {
+  /* ── Primitives · base ─────────────────────────────────────────────── */
+  --colors-base-white: #FFFFFF;
+  --colors-base-black: #000000;
+
+  /* ── Primitives · brand (Foodics deep purple) ──────────────────────── */
+  --colors-brand-25:  #FCF9FF;
+  --colors-brand-50:  #F6EFFF;
+  --colors-brand-100: #EAD9FF;
+  --colors-brand-200: #D5B3FF;
+  --colors-brand-300: #B97FFF;
+  --colors-brand-400: #8833EE;
+  --colors-brand-500: #440099;   /* core brand */
+  --colors-brand-600: #3A0080;
+  --colors-brand-700: #2E0066;
+  --colors-brand-800: #23004D;
+  --colors-brand-900: #170033;
+  --colors-brand-950: #0E001F;
+
+  /* ── Primitives · gray (light mode) · neutrals ─────────────────────── */
+  --colors-gray-light-mode-25:  #FCFCFD;
+  --colors-gray-light-mode-50:  #F9FAFB;
+  --colors-gray-light-mode-100: #F2F4F7;
+  --colors-gray-light-mode-200: #E4E7EC;
+  --colors-gray-light-mode-300: #D0D5DD;
+  --colors-gray-light-mode-400: #98A2B3;
+  --colors-gray-light-mode-500: #667085;
+  --colors-gray-light-mode-600: #475467;
+  --colors-gray-light-mode-700: #344054;
+  --colors-gray-light-mode-800: #1D2939;
+  --colors-gray-light-mode-900: #101828;
+  --colors-gray-light-mode-950: #0A0D12;
+
+  /* ── Primitives · error (red) ──────────────────────────────────────── */
+  --colors-error-25:  #FFFBFA;
+  --colors-error-50:  #FEF3F2;
+  --colors-error-100: #FEE4E2;
+  --colors-error-200: #FECDCA;
+  --colors-error-300: #FDA29B;
+  --colors-error-400: #F97066;
+  --colors-error-500: #F04438;
+  --colors-error-600: #D92D20;
+  --colors-error-700: #B42318;
+  --colors-error-800: #912018;
+  --colors-error-900: #7A271A;
+  --colors-error-950: #55160C;
+
+  /* ── Primitives · warning (amber) ──────────────────────────────────── */
+  --colors-warning-25:  #FFFCF5;
+  --colors-warning-50:  #FFFAEB;
+  --colors-warning-100: #FEF0C7;
+  --colors-warning-200: #FEDF89;
+  --colors-warning-300: #FEC84B;
+  --colors-warning-400: #FDB022;
+  --colors-warning-500: #F79009;
+  --colors-warning-600: #DC6803;
+  --colors-warning-700: #B54708;
+  --colors-warning-800: #93370D;
+  --colors-warning-900: #7A2E0E;
+  --colors-warning-950: #4E1D09;
+
+  /* ── Primitives · success (green) ──────────────────────────────────── */
+  --colors-success-25:  #F6FEF9;
+  --colors-success-50:  #ECFDF3;
+  --colors-success-100: #DCFAE6;
+  --colors-success-200: #ABEFC6;
+  --colors-success-300: #75E0A7;
+  --colors-success-400: #47CD89;
+  --colors-success-500: #17B26A;
+  --colors-success-600: #079455;
+  --colors-success-700: #067647;
+  --colors-success-800: #085D3A;
+  --colors-success-900: #074D31;
+  --colors-success-950: #053321;
+
+  /* ── Primitives · blue ─────────────────────────────────────────────── */
+  --colors-blue-25:  #F5FAFF;
+  --colors-blue-50:  #EFF8FF;
+  --colors-blue-100: #D1E9FF;
+  --colors-blue-200: #B2DDFF;
+  --colors-blue-300: #84CAFF;
+  --colors-blue-400: #53B1FD;
+  --colors-blue-500: #2E90FA;
+  --colors-blue-600: #1570EF;
+  --colors-blue-700: #175CD3;
+  --colors-blue-800: #1849A9;
+  --colors-blue-900: #194185;
+  --colors-blue-950: #102A56;
+
+  /* ── Primitives · orange ───────────────────────────────────────────── */
+  --colors-orange-25:  #FEFAF5;
+  --colors-orange-50:  #FEF6EE;
+  --colors-orange-100: #FDEAD7;
+  --colors-orange-200: #F9DBAF;
+  --colors-orange-300: #F7B27A;
+  --colors-orange-400: #F38744;
+  --colors-orange-500: #EF6820;
+  --colors-orange-600: #E04F16;
+  --colors-orange-700: #B93815;
+  --colors-orange-800: #932F19;
+  --colors-orange-900: #772917;
+  --colors-orange-950: #511C10;
+
+  /* Note: indigo / purple / pink scales also exist in the source design
+     system (same 25→950 structure) but aren't included here. Add them from
+     tokens/fig-tokens.css if a component needs them. */
+
+  /* ══ Semantic tokens (--fdx-*) — consume these in components ════════════ */
+
+  /* ── Type ── */
+  --fdx-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fdx-font-display: var(--fdx-font-body);
+
+  /* size / line-height */
+  --fdx-text-xs: 12px;   --fdx-leading-xs: 18px;
+  --fdx-text-sm: 14px;   --fdx-leading-sm: 20px;
+  --fdx-text-md: 16px;   --fdx-leading-md: 24px;
+  --fdx-text-lg: 18px;   --fdx-leading-lg: 28px;
+  --fdx-text-xl: 20px;   --fdx-leading-xl: 30px;
+  --fdx-display-xs: 24px;  --fdx-leading-display-xs: 32px;
+  --fdx-display-sm: 30px;  --fdx-leading-display-sm: 38px;
+  --fdx-display-md: 36px;  --fdx-leading-display-md: 44px;
+  --fdx-display-lg: 48px;  --fdx-leading-display-lg: 60px;
+  --fdx-display-xl: 60px;  --fdx-leading-display-xl: 72px;
+  --fdx-display-2xl: 72px; --fdx-leading-display-2xl: 90px;
+
+  /* ── Text colors ── */
+  --fdx-text-primary:      var(--colors-gray-light-mode-900);
+  --fdx-text-secondary:    var(--colors-gray-light-mode-700);
+  --fdx-text-tertiary:     var(--colors-gray-light-mode-600);
+  --fdx-text-quaternary:   var(--colors-gray-light-mode-500);
+  --fdx-text-placeholder:  var(--colors-gray-light-mode-500);
+  --fdx-text-disabled:     var(--colors-gray-light-mode-400);
+  --fdx-text-brand:        var(--colors-brand-600);
+  --fdx-text-brand-strong: var(--colors-brand-700);
+  --fdx-text-error:        var(--colors-error-600);
+  --fdx-text-warning:      var(--colors-warning-600);
+  --fdx-text-success:      var(--colors-success-600);
+  --fdx-text-white:        var(--colors-base-white);
+
+  /* ── Backgrounds ── */
+  --fdx-bg-primary:           var(--colors-base-white);
+  --fdx-bg-secondary:         var(--colors-gray-light-mode-50);
+  --fdx-bg-tertiary:          var(--colors-gray-light-mode-100);
+  --fdx-bg-active:            var(--colors-gray-light-mode-50);
+  --fdx-bg-disabled:          var(--colors-gray-light-mode-100);
+  --fdx-bg-brand-solid:       var(--colors-brand-500);
+  --fdx-bg-brand-solid-hover: var(--colors-brand-600);
+  --fdx-bg-brand-primary:     var(--colors-brand-50);
+  --fdx-bg-brand-secondary:   var(--colors-brand-100);
+  --fdx-bg-error-solid:       var(--colors-error-600);
+  --fdx-bg-error-primary:     var(--colors-error-50);
+  --fdx-bg-warning-primary:   var(--colors-warning-50);
+  --fdx-bg-success-primary:   var(--colors-success-50);
+  --fdx-bg-overlay:           rgba(12, 17, 29, 0.7);
+
+  /* ── Borders ── */
+  --fdx-border-primary:      var(--colors-gray-light-mode-300);  /* form controls */
+  --fdx-border-secondary:    var(--colors-gray-light-mode-200);  /* cards, dividers */
+  --fdx-border-tertiary:     var(--colors-gray-light-mode-100);
+  --fdx-border-brand:        var(--colors-brand-300);
+  --fdx-border-brand-strong: var(--colors-brand-400);
+  --fdx-border-error:        var(--colors-error-300);
+  --fdx-border-error-strong: var(--colors-error-500);
+  --fdx-border-disabled:     var(--colors-gray-light-mode-300);
+
+  /* ── Foreground (icons) ── */
+  --fdx-fg-quaternary: var(--colors-gray-light-mode-400);
+  --fdx-fg-quinary:    var(--colors-gray-light-mode-400);
+  --fdx-fg-tertiary:   var(--colors-gray-light-mode-600);
+  --fdx-fg-brand:      var(--colors-brand-500);
+
+  /* ── Radii ── */
+  --fdx-radius-xxs:  2px;
+  --fdx-radius-xs:   4px;
+  --fdx-radius-sm:   6px;
+  --fdx-radius-md:   8px;    /* buttons, inputs */
+  --fdx-radius-lg:   10px;
+  --fdx-radius-xl:   12px;   /* cards */
+  --fdx-radius-2xl:  16px;
+  --fdx-radius-3xl:  20px;
+  --fdx-radius-4xl:  24px;
+  --fdx-radius-full: 9999px;
+
+  /* ── Shadows (tinted with gray rgb(10,13,18)) ── */
+  --fdx-shadow-xs:  0 1px 2px 0 rgba(10,13,18,0.05);
+  --fdx-shadow-sm:  0 1px 3px 0 rgba(10,13,18,0.10), 0 1px 2px -1px rgba(10,13,18,0.10);
+  --fdx-shadow-md:  0 4px 6px -1px rgba(10,13,18,0.10), 0 2px 4px -2px rgba(10,13,18,0.06);
+  --fdx-shadow-lg:  0 12px 16px -4px rgba(10,13,18,0.08), 0 4px 6px -2px rgba(10,13,18,0.03), 0 2px 2px -1px rgba(10,13,18,0.04);
+  --fdx-shadow-xl:  0 20px 24px -4px rgba(10,13,18,0.08), 0 8px 8px -4px rgba(10,13,18,0.03), 0 3px 3px -1.5px rgba(10,13,18,0.04);
+  --fdx-shadow-2xl: 0 24px 48px -12px rgba(10,13,18,0.18), 0 4px 4px -2px rgba(10,13,18,0.04);
+
+  /* ── Focus rings ── */
+  --fdx-focus-ring:       0 0 0 4px rgba(68,0,153,0.16);
+  --fdx-focus-ring-error: 0 0 0 4px rgba(240,68,56,0.16);
+
+  /* ── Motion ── */
+  --fdx-transition: 150ms ease;
+}
+
+/* Base page defaults for design-system consumers.
+   Add the `fdx` class to <body> (or use the .fdx-body class) to adopt them. */
+.fdx-body,
+body.fdx {
+  font-family: var(--fdx-font-body);
+  font-size: var(--fdx-text-sm);
+  line-height: var(--fdx-leading-sm);
+  color: var(--fdx-text-secondary);
+  background: var(--fdx-bg-primary);
+  -webkit-font-smoothing: antialiased;
+}
