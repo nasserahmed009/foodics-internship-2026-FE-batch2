@@ -1,35 +1,244 @@
-@import './base.css';
+@import "tailwindcss";
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+/* ============================================================
+   Design tokens — named to match the provided reference markup
+   (fdx-bg-primary, fdx-text-tertiary, etc.) so screens exported
+   from the design tool can be dropped in with minimal changes.
+   ============================================================ */
+:root {
+  /* Backgrounds */
+  --fdx-bg-primary: #ffffff;
+  --fdx-bg-secondary: #f9fafb;
+  --fdx-bg-tertiary: #f2f4f7;
+  --fdx-bg-brand-solid: #53389e;
+  --fdx-bg-brand-primary: #f4ebff;
+  --fdx-bg-success-primary: #17b26a;
+  --fdx-bg-error-solid: #d92d20;
+
+  /* Text */
+  --fdx-text-primary: #101828;
+  --fdx-text-secondary: #344054;
+  --fdx-text-tertiary: #667085;
+  --fdx-text-quaternary: #98a2b3;
+  --fdx-text-brand: #6941c6;
+  --fdx-text-brand-strong: #53389e;
+  --fdx-text-success: #ffffff;
+  --fdx-text-on-brand: #ffffff;
+
+  /* Borders */
+  --fdx-border-primary: #d0d5dd;
+  --fdx-border-secondary: #eaecf0;
+  --fdx-border-brand: #b692f6;
+
+  /* Shadows */
+  --fdx-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --fdx-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --fdx-shadow-xl: 0 20px 24px -4px rgba(16, 24, 40, 0.08), 0 8px 8px -4px rgba(16, 24, 40, 0.03);
+
+  /* Type */
+  --fdx-font-body: "Inter", "Segoe UI", sans-serif;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+html.dark {
+  --fdx-bg-primary: #161b26;
+  --fdx-bg-secondary: #0c0e12;
+  --fdx-bg-tertiary: #1f242f;
+  --fdx-bg-brand-solid: #7a5af8;
+  --fdx-bg-brand-primary: #2d2249;
+  --fdx-bg-success-primary: #17b26a;
+  --fdx-bg-error-solid: #f04438;
+
+  --fdx-text-primary: #f5f5f6;
+  --fdx-text-secondary: #cecfd2;
+  --fdx-text-tertiary: #94969c;
+  --fdx-text-quaternary: #61646c;
+  --fdx-text-brand: #b692f6;
+  --fdx-text-brand-strong: #d6bbfb;
+
+  --fdx-border-primary: #333741;
+  --fdx-border-secondary: #22262f;
+  --fdx-border-brand: #6938ef;
+
+  color-scheme: dark;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+html {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--fdx-font-body);
+  background-color: var(--fdx-bg-secondary);
+  color: var(--fdx-text-primary);
+}
+
+::selection {
+  background: var(--fdx-bg-brand-solid);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fdx-border-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
 
-@media (min-width: 1024px) {
-  body {
+/* ============================================================
+   Small component layer — reused across auth / POS / dashboard
+   ============================================================ */
+@layer components {
+  .fdx-field {
+    display: block;
+  }
+  .fdx-field__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fdx-text-secondary);
+  }
+
+  .fdx-input {
+    position: relative;
     display: flex;
-    place-items: center;
+    align-items: center;
+    width: 100%;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--fdx-bg-primary);
+    box-shadow: inset 0 0 0 1px var(--fdx-border-primary), var(--fdx-shadow-xs);
+    transition: box-shadow 0.15s;
+  }
+  .fdx-input:focus-within {
+    box-shadow: inset 0 0 0 1.5px var(--fdx-border-brand), 0 0 0 4px var(--fdx-bg-brand-primary);
+  }
+  .fdx-input__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-inline: 12px 0;
+    color: var(--fdx-text-quaternary);
+  }
+  .fdx-input__control {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    padding-inline: 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--fdx-text-primary);
+  }
+  .fdx-input__icon + .fdx-input__control {
+    padding-inline-start: 8px;
+  }
+  .fdx-input__control::placeholder {
+    color: var(--fdx-text-quaternary);
+  }
+  .fdx-input__trailing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-inline: 0 12px;
+    color: var(--fdx-text-quaternary);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .fdx-input__trailing:hover {
+    color: var(--fdx-text-secondary);
   }
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+  .fdx-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    transition: background-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  }
+  .fdx-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .fdx-btn--md {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .fdx-btn--lg {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+  .fdx-btn--full {
+    width: 100%;
+  }
+  .fdx-btn--primary {
+    background: var(--fdx-bg-brand-solid);
+    color: var(--fdx-text-on-brand);
+    box-shadow: var(--fdx-shadow-xs);
+  }
+  .fdx-btn--primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+  .fdx-btn--secondary {
+    background: var(--fdx-bg-primary);
+    color: var(--fdx-text-secondary);
+    box-shadow: inset 0 0 0 1px var(--fdx-border-primary), var(--fdx-shadow-xs);
+  }
+  .fdx-btn--secondary:hover:not(:disabled) {
+    background: var(--fdx-bg-tertiary);
+  }
+
+  .fdx-card {
+    background: var(--fdx-bg-primary);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px var(--fdx-border-secondary), var(--fdx-shadow-sm);
+    padding: 28px;
+  }
+
+  .fdx-segmented {
+    display: flex;
+    background: var(--fdx-bg-tertiary);
+    border-radius: 9px;
+    padding: 3px;
+  }
+  .fdx-segmented__tab {
+    flex: 1 1 0%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fdx-text-tertiary);
+    background: transparent;
+    border: none;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .fdx-segmented__tab--active {
+    color: var(--fdx-text-primary);
+    background: var(--fdx-bg-primary);
+    box-shadow: var(--fdx-shadow-sm);
   }
 }
