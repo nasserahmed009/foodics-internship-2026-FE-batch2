@@ -11,17 +11,15 @@ function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark')
 }
 
-function applyLocale(locale: Locale) {
-  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
-  document.documentElement.lang = locale
-}
-
 export const useUiStore = defineStore('ui', () => {
   const theme = ref<Theme>((localStorage.getItem(THEME_KEY) as Theme) ?? 'light')
+  // `locale` is a content-language preference only. It does NOT touch the
+  // document globally — each top-level view decides for itself whether to
+  // honor it (Cashier/Dashboard do; the Login page always stays English/LTR
+  // regardless of this value, since it's a global-scope screen).
   const locale = ref<Locale>((localStorage.getItem(LOCALE_KEY) as Locale) ?? 'en')
 
   applyTheme(theme.value)
-  applyLocale(locale.value)
 
   watch(theme, (value) => {
     localStorage.setItem(THEME_KEY, value)
@@ -30,7 +28,6 @@ export const useUiStore = defineStore('ui', () => {
 
   watch(locale, (value) => {
     localStorage.setItem(LOCALE_KEY, value)
-    applyLocale(value)
   })
 
   function toggleTheme() {

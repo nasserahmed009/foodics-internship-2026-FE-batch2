@@ -14,22 +14,33 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/login',
     name: 'login',
-    component: () => import('../../src/views/auth/LoginView.vue'),
+    component: () => import('@/views/auth/LoginView.vue'),
   },
-  // {
-  //   path: '/cashier',
-  //   name: 'cashier',
-  //   // Placeholder until the cashier POS view is built.
-  //   component: () => import('../../src/views/auth/CashierView.vue'),
-  //   meta: { requiresAuth: true, role: 'cashier' },
-  // },
-  // {
-  //   path: '/dashboard',
-  //   name: 'dashboard',
-  //   // Placeholder until the operations dashboard is built.
-  //   component: () => import('../../src/views/auth/DashboardView.vue'),
-  //   meta: { requiresAuth: true, role: 'admin' },
-  // },
+  {
+    path: '/cashier',
+    name: 'cashier',
+    component: () => import('@/views/cashier/CashierMenuView.vue'),
+    meta: { requiresAuth: true, role: 'cashier' },
+  },
+  {
+    path: '/cashier/history',
+    name: 'cashier-history',
+    component: () => import('@/views/cashier/OrderHistoryView.vue'),
+    meta: { requiresAuth: true, role: 'cashier' },
+  },
+  {
+    path: '/cashier/receipt/:id',
+    name: 'cashier-receipt',
+    component: () => import('@/views/cashier/ReceiptView.vue'),
+    meta: { requiresAuth: true, role: 'cashier' },
+  },
+  {
+    path: '/dashboard',
+    name: 'dashboard',
+    // Placeholder until the operations dashboard is built.
+    component: () => import('@/views/auth/LoginView.vue'),
+    meta: { requiresAuth: true, role: 'admin' },
+  },
   {
     path: '/',
     redirect: '/login',

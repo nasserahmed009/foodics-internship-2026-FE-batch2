@@ -81,3 +81,30 @@ export interface LoginResponse {
 export interface ApiErrorBody {
   message?: string
 }
+
+// ---------------------------------------------------------------
+// UI-only types (not part of the API contract) for the cashier POS
+// ---------------------------------------------------------------
+
+/** A modifier the cashier has selected for a cart line, with its price snapshot. */
+export interface SelectedModifier {
+  modifierId: number
+  name: string
+  price: number
+}
+
+/** One line in the in-progress cart. Not sent to the API until checkout. */
+export interface CartLine {
+  /** Local-only id, stable across re-renders so v-for keys don't thrash. */
+  lineId: string
+  productId: number
+  name: string
+  imageUrl: string
+  unitPrice: number
+  modifiers: SelectedModifier[]
+  qty: number
+  /** Special instructions for this line. Not part of the documented API —
+   *  folded into the order-level `notes` string on checkout. */
+  note: string
+}
+
