@@ -10,31 +10,61 @@
   --fdx-bg-primary: #ffffff;
   --fdx-bg-secondary: #f9fafb;
   --fdx-bg-tertiary: #f2f4f7;
-  --fdx-bg-brand-solid: #53389e;
-  --fdx-bg-brand-primary: #f4ebff;
-  --fdx-bg-success-primary: #17b26a;
+  --fdx-bg-brand-solid: #440099;
+  --fdx-bg-brand-solid-hover: #3a0080;
+  --fdx-bg-brand-primary: #f6efff;
+  --fdx-bg-success-primary: #ecfdf3;
+  --fdx-bg-error-primary: #fef3f2;
   --fdx-bg-error-solid: #d92d20;
   --fdx-text-error: #d92d20;
 
-  /* Text */
+  /* Solid semantic accents — for icons/dots/toasts where a tint background
+     wouldn't read (the doc's bg-success/warning-primary tokens are 50-tints
+     meant for banners, not solid fills). */
+  --fdx-success-solid: #17b26a;
+  --fdx-warning-solid: #f79009;
+  --fdx-blue-solid: #2e90fa;
+
+  /* Text — matches semantic.css: tertiary = gray-600, quaternary = gray-500 */
   --fdx-text-primary: #101828;
   --fdx-text-secondary: #344054;
-  --fdx-text-tertiary: #667085;
-  --fdx-text-quaternary: #98a2b3;
-  --fdx-text-brand: #6941c6;
-  --fdx-text-brand-strong: #53389e;
+  --fdx-text-tertiary: #475467;
+  --fdx-text-quaternary: #667085;
+  --fdx-text-brand: #3a0080;
+  --fdx-text-brand-strong: #2e0066;
   --fdx-text-success: #ffffff;
   --fdx-text-on-brand: #ffffff;
 
   /* Borders */
   --fdx-border-primary: #d0d5dd;
-  --fdx-border-secondary: #eaecf0;
-  --fdx-border-brand: #b692f6;
+  --fdx-border-secondary: #e4e7ec;
+  --fdx-border-tertiary: #f2f4f7;
+  --fdx-border-brand: #b97fff;
+  --fdx-border-error: #fda29b;
+
+  /* Radii — full scale from the Fdx tokens, even though today we mostly
+     use md (buttons/inputs) and the reference-matched 16px card radius. */
+  --fdx-radius-xxs: 2px;
+  --fdx-radius-xs: 4px;
+  --fdx-radius-sm: 6px;
+  --fdx-radius-md: 8px;
+  --fdx-radius-lg: 10px;
+  --fdx-radius-xl: 12px;
+  --fdx-radius-2xl: 16px;
+  --fdx-radius-3xl: 20px;
+  --fdx-radius-full: 9999px;
 
   /* Shadows */
-  --fdx-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --fdx-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
-  --fdx-shadow-xl: 0 20px 24px -4px rgba(16, 24, 40, 0.08), 0 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --fdx-shadow-xs: 0 1px 2px rgba(10, 13, 18, 0.05);
+  --fdx-shadow-sm: 0 1px 3px rgba(10, 13, 18, 0.1), 0 1px 2px -1px rgba(10, 13, 18, 0.1);
+  --fdx-shadow-md: 0 4px 6px -1px rgba(10, 13, 18, 0.1), 0 2px 4px -2px rgba(10, 13, 18, 0.06);
+  --fdx-shadow-lg: 0 12px 16px -4px rgba(10, 13, 18, 0.08), 0 4px 6px -2px rgba(10, 13, 18, 0.03);
+  --fdx-shadow-xl: 0 20px 24px -4px rgba(10, 13, 18, 0.08), 0 8px 8px -4px rgba(10, 13, 18, 0.03);
+  --fdx-shadow-2xl: 0 24px 48px -12px rgba(10, 13, 18, 0.18), 0 4px 4px -2px rgba(10, 13, 18, 0.04);
+
+  /* Focus ring */
+  --fdx-focus-ring: 0 0 0 4px rgba(68, 0, 153, 0.16);
+  --fdx-focus-ring-error: 0 0 0 4px rgba(240, 68, 56, 0.16);
 
   /* Type */
   --fdx-font-body: "Inter", "Segoe UI", sans-serif;
@@ -44,22 +74,30 @@ html.dark {
   --fdx-bg-primary: #161b26;
   --fdx-bg-secondary: #0c0e12;
   --fdx-bg-tertiary: #1f242f;
-  --fdx-bg-brand-solid: #7a5af8;
-  --fdx-bg-brand-primary: #2d2249;
+  --fdx-bg-brand-solid: #8833ee;
+  --fdx-bg-brand-solid-hover: #b97fff;
+  --fdx-bg-brand-primary: #2e0066;
   --fdx-bg-success-primary: #17b26a;
+  --fdx-bg-error-primary: #55160c;
   --fdx-bg-error-solid: #f04438;
   --fdx-text-error: #f04438;
+
+  --fdx-success-solid: #17b26a;
+  --fdx-warning-solid: #f79009;
+  --fdx-blue-solid: #2e90fa;
 
   --fdx-text-primary: #f5f5f6;
   --fdx-text-secondary: #cecfd2;
   --fdx-text-tertiary: #94969c;
   --fdx-text-quaternary: #61646c;
-  --fdx-text-brand: #b692f6;
-  --fdx-text-brand-strong: #d6bbfb;
+  --fdx-text-brand: #d5b3ff;
+  --fdx-text-brand-strong: #ead9ff;
 
   --fdx-border-primary: #333741;
   --fdx-border-secondary: #22262f;
-  --fdx-border-brand: #6938ef;
+  --fdx-border-tertiary: #1f242f;
+  --fdx-border-brand: #8833ee;
+  --fdx-border-error: #912018;
 
   color-scheme: dark;
 }
@@ -80,8 +118,8 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--fdx-border-brand);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--fdx-focus-ring);
   border-radius: 4px;
 }
 
@@ -198,7 +236,7 @@ body {
     box-shadow: var(--fdx-shadow-xs);
   }
   .fdx-btn--primary:hover:not(:disabled) {
-    filter: brightness(1.08);
+    background: var(--fdx-bg-brand-solid-hover);
   }
   .fdx-btn--secondary {
     background: var(--fdx-bg-primary);
@@ -367,6 +405,80 @@ body {
     font-weight: 500;
     min-width: 240px;
     color: #ffffff;
+  }
+
+  .fdx-select-wrap {
+    display: block;
+  }
+  .fdx-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--fdx-bg-primary);
+    box-shadow: inset 0 0 0 1px var(--fdx-border-primary), var(--fdx-shadow-xs);
+  }
+  .fdx-select select {
+    flex: 1;
+    height: 100%;
+    width: 100%;
+    padding-inline: 12px;
+    padding-inline-end: 32px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--fdx-text-primary);
+    appearance: none;
+    cursor: pointer;
+  }
+  .fdx-select__chevron {
+    position: absolute;
+    inset-inline-end: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fdx-text-quaternary);
+    pointer-events: none;
+  }
+
+  .fdx-toggle {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+  .fdx-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .fdx-toggle__track {
+    width: 40px;
+    height: 22px;
+    border-radius: 9999px;
+    background: var(--fdx-border-primary);
+    transition: background-color 0.15s;
+    display: inline-block;
+    position: relative;
+  }
+  .fdx-toggle input:checked + .fdx-toggle__track {
+    background: var(--fdx-bg-brand-solid);
+  }
+  .fdx-toggle__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #ffffff;
+    box-shadow: var(--fdx-shadow-sm);
+    transition: left 0.15s;
+  }
+  .fdx-toggle input:checked + .fdx-toggle__track .fdx-toggle__thumb {
+    left: 20px;
   }
 
 }

@@ -5,6 +5,7 @@ import { formatEGP } from '@/utils/formatters'
 import { statusMeta, typeLabel } from '@/utils/orderMeta'
 import { useCashierI18n } from '@/composables/useCashierI18n'
 import BaseModal from '@/components/ui/BaseModal.vue'
+import BaseBadge from '@/components/ui/BaseBadge.vue'
 
 const props = defineProps<{ order: Order }>()
 const emit = defineEmits<{ startNew: []; print: [] }>()
@@ -16,24 +17,13 @@ const { t } = useCashierI18n()
 <template>
   <BaseModal max-width="420px">
     <div class="flex flex-col items-center px-6 pt-8 pb-3 text-center">
-      <CheckCircle2 class="mb-4 size-14" :style="{ color: 'var(--fdx-bg-success-primary)' }" />
+      <CheckCircle2 class="mb-4 size-14" :style="{ color: 'var(--fdx-success-solid)' }" />
       <div class="mb-1 text-sm" :style="{ color: 'var(--fdx-text-tertiary)' }">{{ t('orderPlaced') }}</div>
       <div class="mb-3 text-2xl font-bold" :style="{ color: 'var(--fdx-text-primary)' }">#{{ order.number }}</div>
 
       <div class="mb-5 flex items-center gap-2">
-        <span
-          class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
-          :style="{ background: 'var(--fdx-bg-tertiary)', color: 'var(--fdx-text-secondary)' }"
-        >
-          <span class="size-1.5 rounded-full" :style="{ background: meta.dot }" />
-          {{ meta.label }}
-        </span>
-        <span
-          class="rounded-full px-2.5 py-1 text-xs font-semibold"
-          :style="{ background: 'var(--fdx-bg-tertiary)', color: 'var(--fdx-text-secondary)' }"
-        >
-          {{ typeLabel(order.type) }}
-        </span>
+        <BaseBadge :hue="meta.hue" dot>{{ meta.label }}</BaseBadge>
+        <BaseBadge hue="gray">{{ typeLabel(order.type) }}</BaseBadge>
       </div>
     </div>
 

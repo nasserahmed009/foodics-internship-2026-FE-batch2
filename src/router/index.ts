@@ -36,9 +36,31 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/dashboard',
-    name: 'dashboard',
-    // Placeholder until the operations dashboard is built.
-    component: () => import('@/views/auth/LoginView.vue'),
+    component: () => import('@/views/dashboard/DashboardLayout.vue'),
+    meta: { requiresAuth: true, role: 'admin' },
+    children: [
+      { path: '', redirect: { name: 'dashboard-orders' } },
+      {
+        path: 'orders',
+        name: 'dashboard-orders',
+        component: () => import('@/views/dashboard/OrdersView.vue'),
+      },
+      {
+        path: 'menu',
+        name: 'dashboard-menu',
+        component: () => import('@/views/dashboard/MenuManagementView.vue'),
+      },
+      {
+        path: 'analytics',
+        name: 'dashboard-analytics',
+        component: () => import('@/views/dashboard/AnalyticsView.vue'),
+      },
+    ],
+  },
+  {
+    path: '/dashboard/kitchen',
+    name: 'dashboard-kitchen',
+    component: () => import('@/views/dashboard/KitchenDisplayView.vue'),
     meta: { requiresAuth: true, role: 'admin' },
   },
   {
@@ -61,7 +83,7 @@ router.beforeEach((to) => {
 
   if (to.meta.role && auth.role !== to.meta.role) {
     // Signed in, wrong role — send them to their own workspace instead of a dead end.
-    return { name: auth.role === 'admin' ? 'dashboard' : 'cashier' }
+    return { name: auth.role === 'admin' ? 'dashboard-orders' : 'cashier' }
   }
 
   return true

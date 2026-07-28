@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { fetchCategories } from '@/api/categories'
-import { fetchProducts } from '@/api/products'
+import { fetchProducts, updateProduct, type UpdateProductPayload } from '@/api/products'
 import type { Category, Product } from '@/types/models'
 
 export type FetchState = 'idle' | 'loading' | 'ready' | 'error'
@@ -47,5 +47,41 @@ export const useCatalogStore = defineStore('catalog', () => {
     return products.value.find((p) => p.id === id)
   }
 
-  return { categories, products, state, error, categoriesById, countsByCategory, load, productById }
+  /** Server-side filtered fetch for the Cashier menu grid (search, category,
+   *  availability) — hits GET /products?q=&categoryId=&available= directly,
+   *  rather than filtering the already-loaded `products` list client-side.
+   *  Doesn't touch `products`/`categories` (those stay the full catalog,
+   *  used for category counts and lookups like the cart's edit modal). */
+  async function searchProducts(filters: { categoryId?: number; available?: boolean; q?: string }) {
+    return fetchProducts(filters)
+  }
+
+  /** Optimistic PATCH: applies the change immediately, reverts on failure. */
+  async function patchProduct(id: number, payload: UpdateProductPayload) {
+    const product = productById(id)
+    if (!product) throw new Error('Product not found.')
+    const snapshot = { ...product }
+    Object.assign(product, payload)
+    try {
+      const updated = await updateProduct(id, payload)
+      Object.assign(product, updated)
+      return product
+    } catch (err) {
+      Object.assign(product, snapshot)
+      throw err
+    }
+  }
+
+  return {
+    categories,
+    products,
+    state,
+    error,
+    categoriesById,
+    countsByCategory,
+    load,
+    productById,
+    patchProduct,
+    searchProducts,
+  }
 })

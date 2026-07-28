@@ -7,7 +7,7 @@ const toast = useToastStore()
 function bg(kind: string) {
   if (kind === 'error') return 'var(--fdx-bg-error-solid)'
   if (kind === 'info') return 'var(--fdx-text-primary)'
-  return 'var(--fdx-bg-success-primary)'
+  return 'var(--fdx-success-solid)'
 }
 </script>
 

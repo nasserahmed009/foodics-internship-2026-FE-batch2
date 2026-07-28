@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Send, Loader2, User, Phone, MapPin } from 'lucide-vue-next'
+import { Send, Loader2, X } from 'lucide-vue-next'
 import { useCartStore } from '@/stores/cart'
 import { useToastStore } from '@/stores/toast'
 import { useTerminalOrdersStore } from '@/stores/terminalOrders'
@@ -10,7 +10,8 @@ import type { CartLine, Order, OrderType } from '@/types/models'
 import { formatEGP } from '@/utils/formatters'
 import CartLineItem from '@/components/cashier/CartLineItem.vue'
 
-const emit = defineEmits<{ editLine: [line: CartLine]; placed: [order: Order] }>()
+withDefaults(defineProps<{ open?: boolean }>(), { open: false })
+const emit = defineEmits<{ editLine: [line: CartLine]; placed: [order: Order]; close: [] }>()
 
 const cart = useCartStore()
 const toast = useToastStore()
@@ -43,8 +44,8 @@ const placeLabel = computed(() => {
 
 function clearCart() {
   if (cart.isEmpty) return
-  if (!window.confirm('Clear the whole cart?')) return
-  cart.clearLines()
+  if (!window.confirm('Clear the whole order? This also clears table/customer details.')) return
+  cart.resetForNewOrder()
   toast.push('Cart cleared', 'info')
 }
 
@@ -84,21 +85,28 @@ async function placeOrder() {
 </script>
 
 <template>
+  <div v-if="open" class="fixed inset-0 z-40 bg-black/40 lg:hidden" @click="emit('close')" />
+
   <div
-    class="flex w-96 shrink-0 flex-col"
-    :style="{
-      background: 'var(--fdx-bg-primary)',
-      boxShadow: 'inset 1px 0 0 var(--fdx-border-secondary)',
-    }"
+    class="fixed inset-y-0 right-0 z-50 w-full max-w-md shrink-0 flex-col lg:static lg:z-auto lg:w-96 lg:max-w-none lg:flex"
+    :class="open ? 'flex' : 'hidden'"
+    :style="{ background: 'var(--fdx-bg-primary)', boxShadow: 'inset 1px 0 0 var(--fdx-border-secondary)' }"
   >
     <div
       class="flex shrink-0 items-center justify-between px-5 py-4"
       :style="{ boxShadow: 'inset 0 -1px 0 var(--fdx-border-secondary)' }"
     >
       <div class="flex items-center gap-2">
-        <span class="text-base font-semibold" :style="{ color: 'var(--fdx-text-primary)' }">{{
-          t('currentOrder')
-        }}</span>
+        <button
+          type="button"
+          class="flex size-8 items-center justify-center rounded-full lg:hidden"
+          :style="{ color: 'var(--fdx-text-secondary)' }"
+          aria-label="Close cart"
+          @click="emit('close')"
+        >
+          <X class="size-4" />
+        </button>
+        <span class="text-base font-semibold" :style="{ color: 'var(--fdx-text-primary)' }">{{ t('currentOrder') }}</span>
         <span v-if="cart.lineCount" class="fdx-badge">{{ cart.itemCount }}</span>
       </div>
       <button
@@ -112,10 +120,7 @@ async function placeOrder() {
       </button>
     </div>
 
-    <div
-      class="shrink-0 px-5 py-3.5"
-      :style="{ boxShadow: 'inset 0 -1px 0 var(--fdx-border-secondary)' }"
-    >
+    <div class="shrink-0 px-5 py-3.5" :style="{ boxShadow: 'inset 0 -1px 0 var(--fdx-border-secondary)' }">
       <div class="fdx-segmented mb-3">
         <button
           v-for="tab in orderTypeTabs"
@@ -132,13 +137,7 @@ async function placeOrder() {
       <div v-if="cart.orderType === 'dine_in'">
         <label class="fdx-field">
           <span class="fdx-input fdx-input--sm">
-            <input
-              v-model="cart.table"
-              type="text"
-              inputmode="numeric"
-              :placeholder="t('tableNumber')"
-              class="fdx-input__control"
-            />
+            <input v-model="cart.table" type="text" inputmode="numeric" :placeholder="t('tableNumber')" class="fdx-input__control" />
           </span>
         </label>
       </div>
@@ -146,48 +145,25 @@ async function placeOrder() {
       <div v-else-if="cart.orderType === 'delivery'" class="flex flex-col gap-2">
         <label class="fdx-field">
           <span class="fdx-input fdx-input--sm">
-            <User class="fdx-input__icon" :size="18" />
-            <input
-              v-model="cart.customer.name"
-              type="text"
-              :placeholder="t('customerName')"
-              class="fdx-input__control"
-            />
+            <input v-model="cart.customer.name" type="text" :placeholder="t('customerName')" class="fdx-input__control" />
           </span>
         </label>
         <label class="fdx-field">
           <span class="fdx-input fdx-input--sm">
-            <Phone class="fdx-input__icon" :size="18" />
-            <input
-              v-model="cart.customer.phone"
-              type="tel"
-              :placeholder="t('phone')"
-              class="fdx-input__control"
-            />
+            <input v-model="cart.customer.phone" type="tel" :placeholder="t('phone')" class="fdx-input__control" />
           </span>
         </label>
         <label class="fdx-field">
           <span class="fdx-input fdx-input--sm">
-            <MapPin class="fdx-input__icon" :size="18" />
-            <input
-              v-model="cart.customer.address"
-              type="text"
-              :placeholder="t('address')"
-              class="fdx-input__control"
-            />
+            <input v-model="cart.customer.address" type="text" :placeholder="t('address')" class="fdx-input__control" />
           </span>
         </label>
       </div>
     </div>
 
     <div class="min-h-0 flex-1 overflow-y-auto">
-      <div
-        v-if="cart.isEmpty"
-        class="flex h-full flex-col items-center justify-center gap-1 px-6 text-center"
-      >
-        <p class="text-sm font-medium" :style="{ color: 'var(--fdx-text-secondary)' }">
-          {{ t('noItemsYet') }}
-        </p>
+      <div v-if="cart.isEmpty" class="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+        <p class="text-sm font-medium" :style="{ color: 'var(--fdx-text-secondary)' }">{{ t('noItemsYet') }}</p>
         <p class="text-xs" :style="{ color: 'var(--fdx-text-quaternary)' }">{{ t('tapToAdd') }}</p>
       </div>
 
@@ -202,46 +178,25 @@ async function placeOrder() {
         <div class="px-1 pt-1 pb-2.5">
           <label class="fdx-field">
             <span class="fdx-input fdx-input--sm">
-              <input
-                v-model="cart.notes"
-                type="text"
-                :placeholder="t('orderNotes')"
-                class="fdx-input__control"
-              />
+              <input v-model="cart.notes" type="text" :placeholder="t('orderNotes')" class="fdx-input__control" />
             </span>
           </label>
         </div>
       </div>
     </div>
 
-    <div
-      class="shrink-0 px-5 py-4"
-      :style="{ boxShadow: 'inset 0 1px 0 var(--fdx-border-secondary)' }"
-    >
-      <div
-        class="mb-1.5 flex justify-between text-[13px]"
-        :style="{ color: 'var(--fdx-text-tertiary)' }"
-      >
+    <div class="shrink-0 px-5 py-4" :style="{ boxShadow: 'inset 0 1px 0 var(--fdx-border-secondary)' }">
+      <div class="mb-1.5 flex justify-between text-[13px]" :style="{ color: 'var(--fdx-text-tertiary)' }">
         <span>{{ t('subtotal') }}</span>
-        <span class="font-medium" :style="{ color: 'var(--fdx-text-secondary)' }">{{
-          formatEGP(cart.subtotal)
-        }}</span>
+        <span class="font-medium" :style="{ color: 'var(--fdx-text-secondary)' }">{{ formatEGP(cart.subtotal) }}</span>
       </div>
-      <div
-        class="mb-1.5 flex justify-between text-[13px]"
-        :style="{ color: 'var(--fdx-text-tertiary)' }"
-      >
+      <div class="mb-1.5 flex justify-between text-[13px]" :style="{ color: 'var(--fdx-text-tertiary)' }">
         <span>{{ t('vat') }}</span>
-        <span class="font-medium" :style="{ color: 'var(--fdx-text-secondary)' }">{{
-          formatEGP(cart.vat)
-        }}</span>
+        <span class="font-medium" :style="{ color: 'var(--fdx-text-secondary)' }">{{ formatEGP(cart.vat) }}</span>
       </div>
       <div
         class="my-2.5 flex justify-between pt-2.5 text-base font-bold"
-        :style="{
-          color: 'var(--fdx-text-primary)',
-          boxShadow: 'inset 0 1px 0 var(--fdx-border-secondary)',
-        }"
+        :style="{ color: 'var(--fdx-text-primary)', boxShadow: 'inset 0 1px 0 var(--fdx-border-secondary)' }"
       >
         <span>{{ t('total') }}</span>
         <span>{{ formatEGP(cart.total) }}</span>

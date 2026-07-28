@@ -10,6 +10,7 @@ import { useUiStore } from '@/stores/ui'
 import type { Order } from '@/types/models'
 import { formatEGP } from '@/utils/formatters'
 import { typeLabel, timeAgo } from '@/utils/orderMeta'
+import BaseBadge from '@/components/ui/BaseBadge.vue'
 
 const router = useRouter()
 const terminalOrders = useTerminalOrdersStore()
@@ -78,12 +79,7 @@ function openReceipt(order: Order) {
           <div class="mb-2 flex items-start justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-semibold" :style="{ color: 'var(--fdx-text-primary)' }">#{{ order.number }}</span>
-              <span
-                class="rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                :style="{ background: 'var(--fdx-bg-brand-primary)', color: 'var(--fdx-text-brand)' }"
-              >
-                {{ typeLabel(order.type) }}
-              </span>
+              <BaseBadge hue="brand" size="sm">{{ typeLabel(order.type) }}</BaseBadge>
               <span class="text-xs" :style="{ color: 'var(--fdx-text-quaternary)' }">{{ timeAgo(order.createdAt) }}</span>
             </div>
             <span class="shrink-0 font-semibold" :style="{ color: 'var(--fdx-text-primary)' }">

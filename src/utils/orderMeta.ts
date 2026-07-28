@@ -1,11 +1,20 @@
-import type { OrderStatus, OrderType } from '@/types/models'
+import type { OrderStatus, OrderType, Role } from '@/types/models'
+import type { BadgeHue } from '@/utils/badgeHues'
 
-const STATUS_META: Record<OrderStatus, { label: string; dot: string }> = {
-  pending: { label: 'Pending', dot: '#F79009' },
-  preparing: { label: 'Preparing', dot: '#2E90FA' },
-  ready: { label: 'Ready', dot: '#17B26A' },
-  completed: { label: 'Completed', dot: '#98A2B3' },
-  cancelled: { label: 'Cancelled', dot: '#F04438' },
+// Status → hue mapping straight from the Fdx design system doc:
+// pending=warning · preparing=blue · ready=success · completed=gray · cancelled=error
+const STATUS_META: Record<OrderStatus, { label: string; hue: BadgeHue }> = {
+  pending: { label: 'Pending', hue: 'warning' },
+  preparing: { label: 'Preparing', hue: 'blue' },
+  ready: { label: 'Ready', hue: 'success' },
+  completed: { label: 'Completed', hue: 'gray' },
+  cancelled: { label: 'Cancelled', hue: 'error' },
+}
+
+// Role → hue mapping, also from the doc: cashier=success · admin=brand
+const ROLE_META: Record<Role, { label: string; hue: BadgeHue }> = {
+  cashier: { label: 'Cashier', hue: 'success' },
+  admin: { label: 'Operations', hue: 'brand' },
 }
 
 const TYPE_LABEL: Record<OrderType, string> = {
@@ -15,7 +24,11 @@ const TYPE_LABEL: Record<OrderType, string> = {
 }
 
 export function statusMeta(status: OrderStatus) {
-  return STATUS_META[status] ?? { label: status, dot: '#98A2B3' }
+  return STATUS_META[status] ?? { label: status, hue: 'gray' as BadgeHue }
+}
+
+export function roleMeta(role: Role) {
+  return ROLE_META[role] ?? { label: role, hue: 'gray' as BadgeHue }
 }
 
 export function typeLabel(type: OrderType): string {

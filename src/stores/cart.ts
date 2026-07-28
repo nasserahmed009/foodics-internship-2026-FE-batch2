@@ -1,20 +1,69 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { CartLine, Customer, Order, OrderType, Product, SelectedModifier } from '@/types/models'
 
 const TAX_RATE = 0.14
+const STORAGE_KEY = 'foolix_cart'
 
 function makeLineId() {
   return 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 }
 
+interface PersistedCart {
+  lines: CartLine[]
+  orderType: OrderType
+  table: string
+  customer: Customer
+  notes: string
+}
+
+function readPersisted(): PersistedCart | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed || !Array.isArray(parsed.lines)) return null
+    return parsed as PersistedCart
+  } catch {
+    return null
+  }
+}
+
 export const useCartStore = defineStore('cart', () => {
-  const lines = ref<CartLine[]>([])
-  const orderType = ref<OrderType>('dine_in')
-  const table = ref('')
-  const customer = ref<Customer>({ name: '', phone: '', address: '' })
+  const persisted = readPersisted()
+
+  const lines = ref<CartLine[]>(persisted?.lines ?? [])
+  const orderType = ref<OrderType>(persisted?.orderType ?? 'dine_in')
+  const table = ref(persisted?.table ?? '')
+  const customer = ref<Customer>(persisted?.customer ?? { name: '', phone: '', address: '' })
   /** General order notes, entered directly in the cart panel. */
-  const notes = ref('')
+  const notes = ref(persisted?.notes ?? '')
+
+  // Survives a page refresh — a cashier mid-order shouldn't lose it to an
+  // accidental reload. Cleared explicitly on resetForNewOrder().
+  // flush: 'sync' matters here — the default (batched/async) flush queues
+  // the write for the next microtask, so a refresh fired immediately after
+  // typing or tapping "add" could beat the write to localStorage and the
+  // cart would silently come back empty. Sync flush writes it inline with
+  // the mutation itself, before control ever returns to the browser.
+  watch(
+    [lines, orderType, table, customer, notes],
+    () => {
+      try {
+        const snapshot: PersistedCart = {
+          lines: lines.value,
+          orderType: orderType.value,
+          table: table.value,
+          customer: customer.value,
+          notes: notes.value,
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot))
+      } catch {
+        // Storage full/unavailable — cart just won't survive a reload.
+      }
+    },
+    { deep: true, flush: 'sync' },
+  )
 
   const lineCount = computed(() => lines.value.length)
   const itemCount = computed(() => lines.value.reduce((sum, l) => sum + l.qty, 0))

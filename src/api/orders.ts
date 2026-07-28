@@ -1,5 +1,5 @@
 import { apiClient } from '@/api/client'
-import type { Customer, Order, OrderType } from '@/types/models'
+import type { Customer, Order, OrderStatus, OrderType } from '@/types/models'
 
 export interface CreateOrderItemPayload {
   productId: number
@@ -31,5 +31,10 @@ export async function fetchOrders(): Promise<Order[]> {
   const { data } = await apiClient.get<Order[]>('/orders', {
     params: { _sort: 'createdAt', _order: 'desc' },
   })
+  return data
+}
+
+export async function updateOrderStatus(id: number, status: OrderStatus): Promise<Order> {
+  const { data } = await apiClient.patch<Order>(`/orders/${id}`, { status })
   return data
 }
